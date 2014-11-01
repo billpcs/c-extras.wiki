@@ -17,8 +17,8 @@ For the examples we suppose that the file easylist.c is included using #include 
     }
 
 ###Example 2:Initializing your list.
-_Because there is not a syntax similar to Python's lst = [ 0 , 0 , 0 ] you can do it in two ways:_
-First is to create an empty list and append to it 3 zeros using a **for loop** like so:
+There are many ways to do it: Fist it's the standard way
+Create an empty list and append to it 3 zeros using a **for loop** like so:
 
     int main(void){          
 	    LIST *test ;
@@ -39,6 +39,25 @@ The second (faster for big numbers way ) is to use the function **filllist** :
 	    return 0;
     }
 The **filllist** function initializes the list with the number of zeros you specify as the fist parameter.
+
+Finally if you want to give certain values to your list you can use **setlist** function.
+
+     int main(void){
+	// Create the list
+	    LIST *lst ;
+	// Make it point to NULL (optional)
+	    newlist(&lst) ; 
+	// Create an int array to transform into a list
+ 	    int arr[] = { 1, 2, 3, 4 , '\0'} ; 
+ 	// Takes the array and makes it into a list
+ 	    setlist(arr , &lst) ;
+        // Print out the list in a nice format.
+ 	    printlist(lst) ; // [ 1 2 3 4 ]  
+	return 0;
+     }
+
+**CAREFULL** You must always initialize the array so that its last value is '\0' character in order for the function to work correctly.
+
 
 
 ###Example 3:Inserting to the list.

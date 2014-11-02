@@ -68,7 +68,7 @@ The **insert** function inserts to the place specified by the fist parameter , t
 	    newlist(&test) ; 
  	    int i ; 
  	    for (i=0 ; i<5 ; i++){
- 		    insert(0 , i , &test) ; 
+ 		    insert(i , 0 , &test) ; 
  		    printlist(test) ; 
  	    } 
 	    return 0;
@@ -82,6 +82,17 @@ The _OUTPUT_ is:
 * [ 3 2 1 0 ] 
 * [ 4 3 2 1 0 ] 
 
+###Example 4 : Getting the length.
+    int main(void){
+	    LIST *lst ; newlist(&lst) ;
+	    int  i  ; 
+	    for (i = 0 ; i < 5 ; i++){
+		append(i , &lst) ; 
+	    }
+	    printlist(lst) ; // [ 0 1 2 3 4 ]
+	    printf("> Length: %d\n", length(lst) ); // > Length: 5
+	    return 0;
+    }
 
 
 

@@ -34,11 +34,11 @@ The second (faster for big numbers way ) is to use the function **filllist** :
     int main(void){
 	    LIST *test ;
 	    newlist(&test) ; 
- 	    filllist(3, &test) ; 
+ 	    filllist(0, 3 , &test) ; 
  	    printlist(test) ; // [ 0 0 0 ]
 	    return 0;
     }
-The **filllist** function initializes the list with the number of zeros you specify as the fist parameter.
+The **filllist** function creates a list with the number you specify as the first parameter, with length that you specify as the second parameter. If you call filllist on a non-empty list it will erase it and create a new one. 
 
 Finally if you want to give certain values to your list you can use **setlist** function.
 

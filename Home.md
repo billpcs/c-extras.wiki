@@ -87,7 +87,7 @@ The _OUTPUT_ is:
 	    LIST *lst ; newlist(&lst) ;
 	    int  i  ; 
 	    for (i = 0 ; i < 5 ; i++){
-		append(i , &lst) ; 
+		    append(i , &lst) ; 
 	    }
 	    printlist(lst) ; // [ 0 1 2 3 4 ]
 	    printf("> Length: %d\n", length(lst) ); // > Length: 5

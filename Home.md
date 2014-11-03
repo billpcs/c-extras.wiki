@@ -43,17 +43,17 @@ The **filllist** function creates a list with the number you specify as the firs
 Finally if you want to give certain values to your list you can use **setlist** function.
 
      int main(void){
-	// Create the list
+	    // Create the list
 	    LIST *lst ;
-	// Make it point to NULL (optional)
+	    // Make it point to NULL (optional)
 	    newlist(&lst) ; 
-	// Create an int array to transform into a list
+	    // Create an int array to transform into a list
  	    int arr[] = { 1, 2, 3, 4 , '\0'} ; 
- 	// Takes the array and makes it into a list
+ 	    // Takes the array and makes it into a list
  	    setlist(arr , &lst) ;
-        // Print out the list in a nice format.
+         // Print out the list in a nice format.
  	    printlist(lst) ; // [ 1 2 3 4 ]  
-	return 0;
+	    return 0;
      }
 
 **CAREFULL** You must always initialize the array so that its last value is '\0' character in order for the function to work correctly.
@@ -95,7 +95,60 @@ The _OUTPUT_ is:
     }
 
 
+###Example 5: Getting items.
+
+     int main(void){
+	    LIST *lst ; newlist(&lst) ;
+	    int  i  ; 
+	    for (i = 0 ; i < 10 ; i++){
+		    append(i , &lst) ; 
+	    }
+            for (i = 0 ; i < length(lst) ; i++){
+		    printf("%d ", getitem(i , lst) );
+	    }
+	    return 0;
+     }
+
+OUT: 0 1 2 3 4 5 6 7 8 9
+
+###Example 6: Summing your list.
+
+    int main(void){
+	    LIST *lst ; newlist(&lst) ;
+	    int  i  ; 
+	    for (i = 0 ; i < 100000 ; i++){
+		    append(i , &lst) ; 
+	    }
+            printf("> %lld\n", sum(lst) ); //> 4999950000
+    }
+
+To demonstrate the speed of sum() function against the classic iteration way:
+
+    int main(void){
+	    LIST *lst ; newlist(&lst) ;
+	    int  i  ;
+	    long long sumoflist = 0 ; 
+	    for (i = 0 ; i < 100000 ; i++){
+		    append(i , &lst) ; 
+	    }
+            for (i = 0 ; i < length(lst) ; i++){
+        	    sumoflist += getitem(i , lst) ; 
+            }
+            printf("> %lld\n", sumoflist ); //> 4999950000 
+    }
+
+The times using **time** command:
+
+1) **sum() function** : 
+
+                        real	0m0.008s
+                        user	0m0.000s
+                       
 
 
+2) **Classic iteration** : 
 
+                          real	0m16.438s
+                          user	0m16.443s
+                          
     

@@ -1,7 +1,7 @@
 ###Example 1: Creating an empty list.
     int main(void){
         //Create a list named test
-	    LIST *test ;
+	    NODE *test ;
         //Make your list pointing to NULL (optional)
 	    newlist(&test) ;
         //Print your list
@@ -14,7 +14,7 @@ There are many ways to do it: Fist it's the standard way
 Create an empty list and append to it 3 zeros using a **for loop** like so:
 
     int main(void){          
-	    LIST *test ;
+	    NODE *test ;
 	    newlist(&test) ; 
 	    int i ;  
  	    for (i= 0 ; i < 3 ; i++) append(0 , &test) ; 
@@ -25,7 +25,7 @@ Create an empty list and append to it 3 zeros using a **for loop** like so:
 The second (faster for big numbers way ) is to use the function **filllist** :
 
     int main(void){
-	    LIST *test ;
+	    NODE *test ;
 	    newlist(&test) ; 
  	    filllist(0, 3 , &test) ; 
  	    printlist(test) ; // [ 0 0 0 ]
@@ -37,7 +37,7 @@ Finally if you want to give certain values to your list you can use **setlist** 
 
      int main(void){
 	    // Create the list
-	    LIST *lst ;
+	    NODE *lst ;
 	    // Make it point to NULL (optional)
 	    newlist(&lst) ; 
 	    // Create an int array to transform into a list
@@ -57,7 +57,7 @@ Finally if you want to give certain values to your list you can use **setlist** 
 The **insert** function inserts to the place specified by the fist parameter , the number specified in the second. Note that **insert** _can not_ insert to the end of a list unless it is empty. You will have to use append to do it. Here is an example:
 
     int main(void){
-	    LIST *test ;
+	    NODE *test ;
 	    newlist(&test) ; 
  	    int i ; 
  	    for (i=0 ; i<5 ; i++){
@@ -77,7 +77,7 @@ The _OUTPUT_ is:
 
 ###Example 4 : Getting the length.
     int main(void){
-	    LIST *lst ; newlist(&lst) ;
+	    NODE *lst ; newlist(&lst) ;
 	    int  i  ; 
 	    for (i = 0 ; i < 5 ; i++){
 		    append(i , &lst) ; 
@@ -91,7 +91,7 @@ The _OUTPUT_ is:
 ###Example 5: Getting items.
 
      int main(void){
-	    LIST *lst ; newlist(&lst) ;
+	    NODE *lst ; newlist(&lst) ;
 	    int  i  ; 
 	    for (i = 0 ; i < 10 ; i++){
 		    append(i , &lst) ; 
@@ -107,7 +107,7 @@ OUT: 0 1 2 3 4 5 6 7 8 9
 ###Example 6: Summing your list.
 
     int main(void){
-	    LIST *lst ; newlist(&lst) ;
+	    NODE *lst ; newlist(&lst) ;
 	    int  i  ; 
 	    for (i = 0 ; i < 100000 ; i++){
 		    append(i , &lst) ; 
@@ -118,7 +118,7 @@ OUT: 0 1 2 3 4 5 6 7 8 9
 To demonstrate the speed of sum() function against the classic iteration way:
 
     int main(void){
-	    LIST *lst ; newlist(&lst) ;
+	    NODE *lst ; newlist(&lst) ;
 	    int  i  ;
 	    long long sumoflist = 0 ; 
 	    for (i = 0 ; i < 100000 ; i++){
@@ -144,3 +144,22 @@ The times using **time** command:
                           real	0m16.438s
                           user	0m16.443s
                           
+
+
+
+
+###Example 7: Removing items from your list.
+
+      int main(int argc, char const *argv[])
+      {
+	     NODE *lst ; newlist(&lst) ;
+	     int i  ; 
+	     for ( i = 0 ; i < 10 ; i++){
+		    append(i , &lst) ;
+	     }
+	     printlist(lst) ; // ( 0 1 2 3 4 5 6 7 8 9 )
+	     removeitem(7 , &lst) ; 
+	     printlist(lst) ; // ( 0 1 2 3 4 5 6 8 9 )
+	     dellist(&lst) ;  
+	     return 0;
+       }   

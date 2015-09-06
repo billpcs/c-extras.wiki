@@ -8,10 +8,10 @@ do not need the list any more, so as not to create memory leaks.
 	    //Create a list named test
 	    NODE *test ;
 	    //Make your list pointing to NULL (optional)`
-	    newlist(&test) ;
+	    new_list(&test) ;
 	    //Print your list
-	    printlist(&test) ; // ( )
-	    dellist(&lst) ;
+	    print_list(&test) ; // ( )
+	    del_list(&lst) ;
 	    return 0;
     }
 
@@ -23,11 +23,11 @@ Create an empty list and append to it 3 zeros using a **for loop** like so:
 
     int main(void){          
 	    NODE *test ;
-	    newlist(&test) ; 
+	    new_list(&test) ; 
 	    int i ;  
  	    for (i= 0 ; i < 3 ; i++) append(0 , &test) ; 
- 	    printlist(&test) ; // ( 0 0 0 )
-        dellist(&lst) ;
+ 	    print_list(&test) ; // ( 0 0 0 )
+        del_list(&lst) ;
 	    return 0;
     }
 
@@ -35,32 +35,32 @@ The second (faster for big numbers way ) is to use the function **filllist** :
 
 	int main(void){
 		NODE *test ;
-		newlist(&test) ; 
-		filllist(0, 3 , &test) ; 
-		printlist(&test) ; // ( 0 0 0 )
-		dellist(&lst) ;
+		new_list(&test) ; 
+		fill_list(0, 3 , &test) ; 
+		print_list(&test) ; // ( 0 0 0 )
+		del_list(&lst) ;
 		return 0;
 	}
-The **filllist** function creates a list with the number you specify as the first parameter, with length that you specify as the second parameter. If you call filllist on a non-empty list it will erase it and create a new one. 
+The **fill_list** function creates a list with the number you specify as the first parameter, with length that you specify as the second parameter. If you call fill_list on a non-empty list it will erase it and create a new one. 
 
-Finally if you want to give certain values to your list you can use **setlist** function.
+Finally if you want to give certain values to your list you can use **set_list** function.
 
      int main(void){
 		// Create the list
 		NODE *lst ;
 		// Make it point to NULL (optional)
-		newlist(&lst) ; 
+		new_list(&lst) ; 
 		// Create an int array to transform into a list
 		int arr[] = { 1, 2, 3, 4 , '\0'} ; 
 		// Takes the array and makes it into a list
-		setlist(arr , &lst) ;
+		set_list(arr , &lst) ;
 		// Print out the list in a nice format.
-		printlist(&lst) ; // ( 1 2 3 4 )  
+		print_list(&lst) ; // ( 1 2 3 4 )  
 		dellist(&lst) ;
 		return 0;
       }
 
-**CAREFULL** You must always initialize the array so that its last value is '\0' character in order for the function to work correctly.
+**CAREFUL** You must always initialize the array so that its last value is '\0' character in order for the function to work correctly.
 
 
 ***
@@ -70,13 +70,13 @@ The **insert** function inserts to the place specified by the fist parameter , t
 
     int main(void){
 		NODE *test ;
-		newlist(&test) ; 
+		new_list(&test) ; 
 		int i ; 
 		for (i=0 ; i<5 ; i++){
 			insert(i , 0 , &test) ; 
-			printlist(&test) ; 
+			print_list(&test) ; 
 		} 
-		dellist(&lst) ;
+		del_list(&lst) ;
 		return 0;
 	}
 
@@ -93,14 +93,14 @@ The _OUTPUT_ is:
 
 ###Example 4 : Getting the length.
 	int main(void){
-		NODE *lst ; newlist(&lst) ;
+		NODE *lst ; new_list(&lst) ;
 		int  i  ; 
 		for (i = 0 ; i < 5 ; i++){
 			append(i , &lst) ; 
 		}
-		printlist(lst) ; // ( 0 1 2 3 4 )
-		printf("> Length: %d\n", length(lst) ); // > Length: 5
-		dellist(&lst) ;
+		print_list(lst) ; // ( 0 1 2 3 4 )
+		printf("> Length: %d\n", length_list(lst) ); // > Length: 5
+		del_list(&lst) ;
 		return 0;
 	}
 
@@ -110,15 +110,15 @@ The _OUTPUT_ is:
 ###Example 5: Getting items.
 
      int main(void){
-		NODE *lst ; newlist(&lst) ;
+		NODE *lst ; new_list(&lst) ;
 		int  i  ; 
 		for (i = 0 ; i < 10 ; i++){
-			append(i , &lst) ; 
+			append_list(i , &lst) ; 
 		}
-		for (i = 0 ; i < length(lst) ; i++){
-			printf("%d ", getitem(i , lst) );
+		for (i = 0 ; i < length_list(lst) ; i++){
+			printf("%d ", getitem_list(i , lst) );
 		}
-		dellist(&lst) ;
+		del_list(&lst) ;
 		return 0;
      }
 
@@ -131,30 +131,30 @@ OUT: 0 1 2 3 4 5 6 7 8 9
 ###Example 6: Summing your list.
 
     int main(void){
-		NODE *lst ; newlist(&lst) ;
+		NODE *lst ; new_list(&lst) ;
 		int  i  ; 
 		for (i = 0 ; i < 10000 ; i++){
-			append(i , &lst) ; 
+			append_list(i , &lst) ; 
 		}
 		printf("> %lld\n", sum(&lst) ); //> 4999950000
-		dellist(&lst) ;
+		del_list(&lst) ;
     }
 
 To demonstrate the speed of sum() function against the classic iteration way:
 
     int main(void){
-		NODE *lst ; newlist(&lst) ;
+		NODE *lst ; new_list(&lst) ;
 		int  i  ;
 		long long sumoflist = 0 ; 
 		for (i = 0 ; i < 10000 ; i++){
 			append(i , &lst) ; 
 		}
-		int len = length(&lst) ; 
+		int len = length_list(&lst) ; 
 		for (i = 0 ; i < len ; i++){
-			sumoflist += getitem(i , &lst) ; 
+			sumoflist += getitem_list(i , &lst) ; 
 		}
 		printf("> %lld\n", sumoflist ); //> 4999950000 
-		dellist(&lst) ;
+		del_list(&lst) ;
     }
 
 The times using **time** command:
@@ -174,17 +174,17 @@ The times using **time** command:
 
 ###Example 7: Removing items from your list.
 
-      int main(int argc, char const *argv[])
+      int main(void)
       {
-	     NODE *lst ; newlist(&lst) ;
+	     NODE *lst ; new_list(&lst) ;
 	     int i  ; 
 	     for ( i = 0 ; i < 10 ; i++){
-		    append(i , &lst) ;
+		    append_list(i , &lst) ;
 	     }
-	     printlist(&lst) ; // ( 0 1 2 3 4 5 6 7 8 9 )
-	     removeitem(7 , &lst) ; 
-	     printlist(&lst) ; // ( 0 1 2 3 4 5 6 8 9 )
-	     dellist(&lst) ;  
+	     print_list(&lst) ; // ( 0 1 2 3 4 5 6 7 8 9 )
+	     removeitem_list(7 , &lst) ; 
+	     print_list(&lst) ; // ( 0 1 2 3 4 5 6 8 9 )
+	     del_list(&lst) ;  
 	     return 0;
        }   
 
@@ -196,13 +196,13 @@ The times using **time** command:
 
     int main(void){
 	    NODE *test = NULL; // Alternative way
-	    // This -> newlist(&test) ; is not needed now 
+	    // This -> new_list(&test) ; is not needed now 
 	    int i ; 
 	    for ( i = 0 ; i < 10 ; i++){
 		    insert(0 , i , &test) ; 
 	    }
-	    printlist(&test) ; // > ( 9 8 7 6 5 4 3 2 1 0 )
-	    reverselist(&test) ;
-	    printlist(&test) ; // > ( 0 1 2 3 4 5 6 7 8 9 )
+	    print_list(&test) ; // > ( 9 8 7 6 5 4 3 2 1 0 )
+	    reverse_list(&test) ;
+	    print_list(&test) ; // > ( 0 1 2 3 4 5 6 7 8 9 )
 	    return 0;
     }
